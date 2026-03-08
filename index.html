@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MunchMagic - Cloud Kitchen Instagram</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --secondary: #004e89;
+            --accent: #f7b801;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .instagram-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(255, 107, 53, 0.25);
+            overflow: hidden;
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-bottom: 2px solid var(--light);
+            background: linear-gradient(90deg, #fff 0%, #fafafa 100%);
+        }
+
+        .header-title {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 14px;
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .header-icons i {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .header-icons i:hover {
+            transform: scale(1.2) rotate(5deg);
+            color: var(--secondary);
+        }
+
+        /* Profile Section */
+        .profile-section {
+            padding: 20px 16px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .profile-pic {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 45px;
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+            border: 4px solid #fff;
+        }
+
+        .stats {
+            display: flex;
+            gap: 18px;
+            text-align: center;
+        }
+
+        .stat {
+            flex: 1;
+        }
+
+        .stat-number {
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .username {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .bio {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            padding: 8px 12px;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .contact-info i {
+            font-size: 16px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .btn-order {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, #ff8c42 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .btn-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.35);
+        }
+
+        .btn-order:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-share {
+            flex: 1;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #0066cc 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .btn-share:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 78, 137, 0.35);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            padding: 10px 8px;
+            border-bottom: 2px solid var(--light);
+            background: #fafafa;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            flex: 0 0 auto;
+            padding: 8px 10px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Fredoka', sans-serif;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Content Sections */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, #fff 0%, #fafafa 100%);
+            border: 2px solid var(--light);
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 6px 15px rgba(255, 107, 53, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .menu-item-name {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--dark);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .menu-item-price {
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-item-desc {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 6px;
+        }
+
+        /* Single Column Menu */
+        .menu-single {
+            padding: 16px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .menu-single-item {
+            background: linear-gradient(135deg, #fff 0%, #fafafa 100%);
+            border: 2px solid var(--light);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-single-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 6px 15px rgba(255, 107, 53, 0.15);
+            transform: translateX(4px);
+        }
+
+        .menu-single-info {
+            flex: 1;
+        }
+
+        .menu-single-name {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .menu-single-detail {
+            font-size: 11px;
+            color: #888;
+        }
+
+        .menu-single-price {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 700;
+            text-align: right;
+            min-width: 80px;
+        }
+
+        /* Highlights */
+        .highlights-section {
+            padding: 16px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .highlights-title {
+            font-weight: 700;
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .highlights {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .highlight {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-width: 70px;
+        }
+
+        .highlight-circle {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 3px solid white;
+        }
+
+        .highlight-circle:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 18px rgba(255, 107, 53, 0.4);
+        }
+
+        .highlight-label {
+            font-size: 11px;
+            text-align: center;
+            color: #555;
+            font-weight: 600;
+        }
+
+        /* Grid Posts */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: #ddd;
+            padding: 2px;
+        }
+
+        .grid-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .grid-item:hover {
+            filter: brightness(0.9);
+            transform: scale(1.05);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #002d5c 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .cta-subtitle {
+            font-size: 13px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            padding: 12px 24px;
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Fredoka', sans-serif;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(247, 184, 1, 0.3);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--primary);
+        }
+
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .modal p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .phone-link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .phone-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="instagram-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-title">🍽️ MunchMagic</div>
+            <div class="header-icons">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-paper-plane"></i>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="profile-header">
+                <div class="profile-pic">🎯</div>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-number">65</span>
+                        <span class="stat-label">Posts</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">8.5K</span>
+                        <span class="stat-label">Followers</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">420</span>
+                        <span class="stat-label">Following</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="username">munchmagic.kitchen</div>
+            <div class="bio">
+                🍛 VEG & KASHMIRI NON-VEG Delights<br>
+                ⚡ Cloud Kitchen Magic<br>
+                🚀 Fresh. Fast. Delicious.
+            </div>
+
+            <div class="contact-info">
+                <i class="fas fa-phone"></i>
+                8595907790
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-order" onclick="openOrderModal()">📞 Order Now</button>
+                <button class="btn-share">Share</button>
+            </div>
+        </div>
+
+        <!-- Highlights -->
+        <div class="highlights-section">
+            <div class="highlights-title">Explore</div>
+            <div class="highlights">
+                <div class="highlight">
+                    <div class="highlight-circle">🥘</div>
+                    <div class="highlight-label">Veg</div>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-circle">🍗</div>
+                    <div class="highlight-label">Kashmiri</div>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-circle">⭐</div>
+                    <div class="highlight-label">Reviews</div>
+                </div>
+                <div class="highlight">
+                    <div class="highlight-circle">🎁</div>
+                    <div class="highlight-label">Offers</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs - All Menus -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('veg')">🥘 Veg</button>
+            <button class="tab-btn" onclick="switchTab('kashmiri')">🍗 Kashmiri</button>
+            <button class="tab-btn" onclick="switchTab('veg-catering')">👨‍🍳 Veg Catering</button>
+            <button class="tab-btn" onclick="switchTab('nonveg-catering')">🍖 NV Catering</button>
+        </div>
+
+        <!-- TAB 1: Vegetarian Menu (Golchand's) -->
+        <div id="veg" class="tab-content active">
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-name">🌽 Paneer Corn</div>
+                    <div class="menu-item-desc">Half/Full</div>
+                    <div class="menu-item-price">₹110/170</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🥬 Mix Chur Naan</div>
+                    <div class="menu-item-desc">Special</div>
+                    <div class="menu-item-price">₹100/160</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍲 Aldo Pyaz</div>
+                    <div class="menu-item-desc">Special</div>
+                    <div class="menu-item-price">₹100/160</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🧅 Onion Paneer Chur</div>
+                    <div class="menu-item-desc">Special</div>
+                    <div class="menu-item-price">₹110/170</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍛 Dal Makhani</div>
+                    <div class="menu-item-desc">Main Course</div>
+                    <div class="menu-item-price">₹100/170</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍲 Shahi Paneer</div>
+                    <div class="menu-item-desc">Main Course</div>
+                    <div class="menu-item-price">₹110/200</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🧀 Kadhai Paneer</div>
+                    <div class="menu-item-desc">Main Course</div>
+                    <div class="menu-item-price">₹120/220</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🥘 Dal Tadka</div>
+                    <div class="menu-item-desc">Main Course</div>
+                    <div class="menu-item-price">₹80/160</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍲 Palak Paneer</div>
+                    <div class="menu-item-desc">Main Course</div>
+                    <div class="menu-item-price">₹120/160</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🌶️ Soya Chaap</div>
+                    <div class="menu-item-desc">Main Course</div>
+                    <div class="menu-item-price">₹120/170</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍄 Mushroom Masala</div>
+                    <div class="menu-item-desc">Main Course</div>
+                    <div class="menu-item-price">₹120/170</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🥘 Paneer Butter</div>
+                    <div class="menu-item-desc">Masala</div>
+                    <div class="menu-item-price">₹120/220</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍲 Matar Mushroom</div>
+                    <div class="menu-item-desc">Main Course</div>
+                    <div class="menu-item-price">₹120/160</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍚 Raseela Rajma</div>
+                    <div class="menu-item-desc">Main Course</div>
+                    <div class="menu-item-price">₹100/130</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🌶️ Achari Soya</div>
+                    <div class="menu-item-desc">Chaap</div>
+                    <div class="menu-item-price">₹120/170</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🥨 Normal Thali</div>
+                    <div class="menu-item-desc">Complete Meal</div>
+                    <div class="menu-item-price">₹150</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">👑 Deluxe Thali</div>
+                    <div class="menu-item-desc">Premium Meal</div>
+                    <div class="menu-item-price">₹230</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍚 Veg Biryani</div>
+                    <div class="menu-item-desc">Special Rice</div>
+                    <div class="menu-item-price">₹100</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🥨 Tandoori Roti</div>
+                    <div class="menu-item-desc">Bread</div>
+                    <div class="menu-item-price">₹10</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🥨 Naan</div>
+                    <div class="menu-item-desc">Butter/Garlic/Plain</div>
+                    <div class="menu-item-price">₹20-35</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: Kashmiri Non-Veg Menu -->
+        <div id="kashmiri" class="tab-content">
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-name">🍖 Mutton Kabab</div>
+                    <div class="menu-item-desc">Starter (10)</div>
+                    <div class="menu-item-price">₹1400/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍗 Chicken Kabab</div>
+                    <div class="menu-item-desc">Starter (10)</div>
+                    <div class="menu-item-price">₹1050/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍟 Chicken Tikka</div>
+                    <div class="menu-item-desc">Fry (32)</div>
+                    <div class="menu-item-price">₹1050/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🥘 Rogan Josh</div>
+                    <div class="menu-item-desc">Main (10)</div>
+                    <div class="menu-item-price">₹1580/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍲 Yakhni</div>
+                    <div class="menu-item-desc">Main (10)</div>
+                    <div class="menu-item-price">₹1580/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍛 Kaliya</div>
+                    <div class="menu-item-desc">Main (18)</div>
+                    <div class="menu-item-price">₹1580/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍲 Macch</div>
+                    <div class="menu-item-desc">Main (20)</div>
+                    <div class="menu-item-price">₹1580/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍖 Kabar-Gah</div>
+                    <div class="menu-item-desc">Main (10)</div>
+                    <div class="menu-item-price">₹1580/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍖 Goshtaba</div>
+                    <div class="menu-item-desc">Main (10)</div>
+                    <div class="menu-item-price">₹1580/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍖 Rista</div>
+                    <div class="menu-item-desc">Main (10)</div>
+                    <div class="menu-item-price">₹1580/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🥘 Chuk Charvan</div>
+                    <div class="menu-item-desc">Main Course</div>
+                    <div class="menu-item-price">₹1580/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍗 Chicken Rogan Josh</div>
+                    <div class="menu-item-desc">Main (10)</div>
+                    <div class="menu-item-price">₹1150/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍗 Chicken Curry</div>
+                    <div class="menu-item-desc">Main (10)</div>
+                    <div class="menu-item-price">₹1150/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍗 Chicken Fry</div>
+                    <div class="menu-item-desc">Main (10)</div>
+                    <div class="menu-item-price">₹1150/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍗 Chicken Biryani</div>
+                    <div class="menu-item-desc">Services 3</div>
+                    <div class="menu-item-price">₹1050/kg</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">🍖 Mutton Biryani</div>
+                    <div class="menu-item-desc">Services 3</div>
+                    <div class="menu-item-price">₹1250/kg</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: Vegetarian Catering Menu -->
+        <div id="veg-catering" class="tab-content">
+            <div class="menu-single">
+                <div style="padding: 12px 0; border-bottom: 2px solid var(--light); margin-bottom: 12px;">
+                    <h3 style="color: var(--primary); font-size: 14px; margin-bottom: 8px;">🥘 STARTERS</h3>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Paneer Pakoda (40 pcs)</div>
+                        <div class="menu-single-detail">Crispy fried paneer</div>
+                    </div>
+                    <div class="menu-single-price">₹1050/kg</div>
+                </div>
+
+                <div style="padding: 12px 0; border-bottom: 2px solid var(--light); margin-bottom: 12px; margin-top: 12px;">
+                    <h3 style="color: var(--primary); font-size: 14px; margin-bottom: 8px;">🍛 MAIN COURSES</h3>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Dum Aaloo (12 pcs)</div>
+                        <div class="menu-single-detail">Spiced potatoes</div>
+                    </div>
+                    <div class="menu-single-price">₹850/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Yellow Paneer (34 pcs)</div>
+                        <div class="menu-single-detail">Paneer in gravy</div>
+                    </div>
+                    <div class="menu-single-price">₹1050/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Red Paneer (14 pcs)</div>
+                        <div class="menu-single-detail">Tomato-based</div>
+                    </div>
+                    <div class="menu-single-price">₹1050/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Rajmah Jammu</div>
+                        <div class="menu-single-detail">Bean curry</div>
+                    </div>
+                    <div class="menu-single-price">₹950/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Mix Veg</div>
+                        <div class="menu-single-detail">Mixed vegetables</div>
+                    </div>
+                    <div class="menu-single-price">₹850/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Mutter Palak</div>
+                        <div class="menu-single-detail">Peas & spinach</div>
+                    </div>
+                    <div class="menu-single-price">₹750/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Nadra Vakhni (20 pcs)</div>
+                        <div class="menu-single-detail">Cottage cheese</div>
+                    </div>
+                    <div class="menu-single-price">₹1050/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Mutter Mushroom</div>
+                        <div class="menu-single-detail">Peas & mushroom</div>
+                    </div>
+                    <div class="menu-single-price">₹850/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Khatta Baingan</div>
+                        <div class="menu-single-detail">Sour brinjal</div>
+                    </div>
+                    <div class="menu-single-price">₹500/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Mooli Chutni</div>
+                        <div class="menu-single-detail">Radish relish</div>
+                    </div>
+                    <div class="menu-single-price">₹350/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Nadru Churma</div>
+                        <div class="menu-single-detail">Lotus root</div>
+                    </div>
+                    <div class="menu-single-price">₹650/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Ala Loki Yakhni</div>
+                        <div class="menu-single-detail">Bottle gourd</div>
+                    </div>
+                    <div class="menu-single-price">₹650/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Moonj Haak (Seasonal)</div>
+                        <div class="menu-single-detail">Leafy greens</div>
+                    </div>
+                    <div class="menu-single-price">₹450/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Palak Paneer</div>
+                        <div class="menu-single-detail">Spinach paneer</div>
+                    </div>
+                    <div class="menu-single-price">₹850/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Mushroom Yakhni</div>
+                        <div class="menu-single-detail">Mushroom curry</div>
+                    </div>
+                    <div class="menu-single-price">₹850/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Basmati Rice</div>
+                        <div class="menu-single-detail">Premium rice</div>
+                    </div>
+                    <div class="menu-single-price">₹350/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Meetha Pulav</div>
+                        <div class="menu-single-detail">Sweet rice</div>
+                    </div>
+                    <div class="menu-single-price">₹850/kg</div>
+                </div>
+
+                <div style="padding: 12px 0; border-bottom: 2px solid var(--light); margin-bottom: 12px; margin-top: 12px;">
+                    <h3 style="color: var(--primary); font-size: 14px; margin-bottom: 8px;">🍰 DESSERTS</h3>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Firni</div>
+                        <div class="menu-single-detail">Rice pudding</div>
+                    </div>
+                    <div class="menu-single-price">₹300/kg</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: Non-Veg Catering Menu -->
+        <div id="nonveg-catering" class="tab-content">
+            <div class="menu-single">
+                <div style="padding: 12px 0; border-bottom: 2px solid var(--light); margin-bottom: 12px;">
+                    <h3 style="color: var(--primary); font-size: 14px; margin-bottom: 8px;">🍖 STARTERS</h3>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Mutton Seek Kabeb (10 pcs)</div>
+                        <div class="menu-single-detail">Grilled mutton</div>
+                    </div>
+                    <div class="menu-single-price">₹1400/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Chicken Seek Kabeb (10 pcs)</div>
+                        <div class="menu-single-detail">Grilled chicken</div>
+                    </div>
+                    <div class="menu-single-price">₹1050/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Chicken Tikka Fry (32 pcs)</div>
+                        <div class="menu-single-detail">Fried chicken</div>
+                    </div>
+                    <div class="menu-single-price">₹1050/kg</div>
+                </div>
+
+                <div style="padding: 12px 0; border-bottom: 2px solid var(--light); margin-bottom: 12px; margin-top: 12px;">
+                    <h3 style="color: var(--primary); font-size: 14px; margin-bottom: 8px;">🥘 MAIN COURSES</h3>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Rogan Josh (10 pcs)</div>
+                        <div class="menu-single-detail">Kashmiri curry</div>
+                    </div>
+                    <div class="menu-single-price">₹1580/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Yakhni (10 pcs)</div>
+                        <div class="menu-single-detail">Broth-based</div>
+                    </div>
+                    <div class="menu-single-price">₹1580/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Kaliya (18 pcs)</div>
+                        <div class="menu-single-detail">Rich gravy</div>
+                    </div>
+                    <div class="menu-single-price">₹1580/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Macch (20 pcs)</div>
+                        <div class="menu-single-detail">Fish curry</div>
+                    </div>
+                    <div class="menu-single-price">₹1580/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Kabar-Gah (10 pcs)</div>
+                        <div class="menu-single-detail">Tender pieces</div>
+                    </div>
+                    <div class="menu-single-price">₹1580/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Goshtaba (10 pcs)</div>
+                        <div class="menu-single-detail">Mutton balls</div>
+                    </div>
+                    <div class="menu-single-price">₹1580/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Rista (10 pcs)</div>
+                        <div class="menu-single-detail">Meatballs</div>
+                    </div>
+                    <div class="menu-single-price">₹1580/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Chuk Charvan</div>
+                        <div class="menu-single-detail">Special recipe</div>
+                    </div>
+                    <div class="menu-single-price">₹1580/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Chicken Rogan Josh (10 pcs)</div>
+                        <div class="menu-single-detail">Chicken curry</div>
+                    </div>
+                    <div class="menu-single-price">₹1150/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Chicken Curry (10 pcs)</div>
+                        <div class="menu-single-detail">Spiced chicken</div>
+                    </div>
+                    <div class="menu-single-price">₹1150/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Chicken Fry (10 pcs)</div>
+                        <div class="menu-single-detail">Fried chicken</div>
+                    </div>
+                    <div class="menu-single-price">₹1150/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Chicken Biryani (6 pcs)</div>
+                        <div class="menu-single-detail">Services 3</div>
+                    </div>
+                    <div class="menu-single-price">₹1050/kg</div>
+                </div>
+                <div class="menu-single-item">
+                    <div class="menu-single-info">
+                        <div class="menu-single-name">Mutton Biryani (6 pcs)</div>
+                        <div class="menu-single-detail">Services 3</div>
+                    </div>
+                    <div class="menu-single-price">₹1250/kg</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Posts -->
+        <div class="grid">
+            <div class="grid-item">🍛</div>
+            <div class="grid-item">🍖</div>
+            <div class="grid-item">🥘</div>
+            <div class="grid-item">🍗</div>
+            <div class="grid-item">🥗</div>
+            <div class="grid-item">🍲</div>
+            <div class="grid-item">🍚</div>
+            <div class="grid-item">🧅</div>
+            <div class="grid-item">⭐</div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <div class="cta-title">Ready to Taste Magic?</div>
+            <div class="cta-subtitle">Order now for fresh, delicious food delivered fast!</div>
+            <button class="cta-button" onclick="openOrderModal()">📞 Call to Order</button>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <h2>🎯 MunchMagic</h2>
+            <p>Call us now to place your order!</p>
+            <p style="font-size: 18px; font-weight: 700; color: var(--primary); margin: 15px 0;">📞 8595907790</p>
+            <a href="tel:8595907790" class="phone-link">Call Now</a>
+            <p style="margin-top: 15px; font-size: 12px; color: #999;">Available for delivery in your area</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all content
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        function openOrderModal() {
+            document.getElementById('orderModal').style.display = 'block';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('orderModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
